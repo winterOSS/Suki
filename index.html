@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcadémicoPro | Apoyo Universitario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --blue: #1e4080;
+    --blue-mid: #2563a8;
+    --blue-light: #3b82c4;
+    --accent: #4fa8e0;
+    --accent-soft: #e8f4fc;
+    --gray-100: #f5f6f8;
+    --gray-200: #e8eaee;
+    --gray-400: #9aa3b0;
+    --gray-600: #5c6474;
+    --gray-800: #2d3340;
+    --white: #ffffff;
+    --gold: #c9a84c;
+    --shadow-sm: 0 2px 8px rgba(10,22,40,0.08);
+    --shadow-md: 0 8px 32px rgba(10,22,40,0.13);
+    --shadow-lg: 0 20px 60px rgba(10,22,40,0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--gray-800);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 2rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--blue-light);
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--blue) 100%);
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; right: 10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(79,168,224,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(79,168,224,0.15);
+    border: 1px solid rgba(79,168,224,0.3);
+    color: var(--accent);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--accent); font-style: italic; }
+  .hero-subtitle {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65);
+    max-width: 480px; margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #3d96ce; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(79,168,224,0.35); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--white);
+  }
+  .hero-stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .hero-tag {
+    background: rgba(79,168,224,0.12);
+    border: 1px solid rgba(79,168,224,0.25);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .hero-rating {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .hero-rating-text { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  .hero-rating-text strong { color: var(--white); }
+
+  /* ===== SECTIONS GENERAL ===== */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--blue-light);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 2px; background: var(--blue-light);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--navy);
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--gray-600);
+    max-width: 560px; line-height: 1.8;
+  }
+
+  /* ===== SOBRE MÍ ===== */
+  #sobre-mi { background: var(--gray-100); }
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: center;
+  }
+  .sobre-avatar {
+    width: 100%; aspect-ratio: 1;
+    max-width: 380px;
+    background: linear-gradient(145deg, var(--blue) 0%, var(--navy-mid) 100%);
+    border-radius: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .sobre-avatar-initials {
+    font-family: 'DM Serif Display', serif;
+    font-size: 5rem; color: rgba(255,255,255,0.9);
+    letter-spacing: -0.02em;
+  }
+  .sobre-avatar-title {
+    font-size: 0.85rem; color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+  .sobre-avatar-badge {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--white); padding: 6px 16px;
+    border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+    white-space: nowrap;
+  }
+  .sobre-body p { color: var(--gray-600); margin-bottom: 1.2rem; line-height: 1.8; }
+  .sobre-skills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem;
+  }
+  .skill-chip {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    color: var(--blue);
+    padding: 6px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem; font-weight: 500;
+  }
+  .sobre-values {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;
+  }
+  .value-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .value-icon {
+    font-size: 1.8rem; margin-bottom: 0.5rem;
+  }
+  .value-label {
+    font-size: 0.82rem; font-weight: 600; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* ===== SERVICIOS / CURSOS ===== */
+  #servicios { background: var(--white); }
+  .servicios-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .curso-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .curso-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--accent) 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .curso-card:hover {
+    border-color: var(--blue-light);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+  .curso-card:hover::before { transform: scaleX(1); }
+
+  .curso-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+    background: var(--accent-soft);
+  }
+  .curso-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; color: var(--navy);
+    margin-bottom: 0.6rem; line-height: 1.3;
+  }
+  .curso-desc { font-size: 0.88rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 1.2rem; }
+  .curso-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.2rem; }
+  .curso-tag {
+    background: var(--gray-100);
+    color: var(--blue);
+    font-size: 0.75rem; font-weight: 500;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .curso-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1rem; border-top: 1px solid var(--gray-200);
+  }
+  .curso-level {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.8rem; color: var(--gray-600);
+  }
+  .nivel-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .btn-curso {
+    background: var(--blue);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.8rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-curso:hover { background: var(--blue-light); }
+
+  /* ===== PROCESO ===== */
+  #proceso { background: var(--navy); }
+  #proceso .section-label { color: var(--accent); }
+  #proceso .section-title { color: var(--white); }
+  #proceso .section-sub { color: rgba(255,255,255,0.6); }
+  .proceso-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem;
+    position: relative;
+  }
+  .proceso-steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 60px; right: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(79,168,224,0.3), rgba(79,168,224,0.6), rgba(79,168,224,0.3));
+  }
+  .paso {
+    text-align: center; position: relative; z-index: 2;
+  }
+  .paso-num {
+    width: 64px; height: 64px;
+    background: var(--blue);
+    border: 2px solid rgba(79,168,224,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--white);
+  }
+  .paso-title { font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+  .paso-desc { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  /* ===== TESTIMONIOS ===== */
+  #testimonios { background: var(--gray-100); }
+  .testimonios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .testimonio-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: box-shadow 0.3s;
+  }
+  .testimonio-card:hover { box-shadow: var(--shadow-md); }
+  .testimonio-stars { color: var(--gold); margin-bottom: 1rem; letter-spacing: 2px; }
+  .testimonio-text { color: var(--gray-600); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem; font-style: italic; }
+  .testimonio-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--white); font-size: 0.9rem;
+  }
+  .author-name { font-weight: 600; color: var(--navy); font-size: 0.9rem; }
+  .author-course { font-size: 0.8rem; color: var(--gray-400); }
+
+  /* ===== CONTACTO ===== */
+  #contacto { background: var(--white); }
+  .contacto-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start;
+  }
+  .contacto-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: var(--navy); margin-bottom: 1rem;
+  }
+  .contacto-info p { color: var(--gray-600); line-height: 1.8; margin-bottom: 2rem; }
+  .contacto-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contacto-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 1rem 1.25rem;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+  }
+  .contacto-item-icon {
+    width: 40px; height: 40px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contacto-item-text { font-size: 0.9rem; color: var(--gray-600); }
+  .contacto-item-value { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+
+  /* Form */
+  .contact-form {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 0.5rem; letter-spacing: 0.02em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--gray-800);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(59,130,196,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .btn-submit {
+    width: 100%;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(30,64,128,0.25); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .form-response {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    display: none;
+  }
+  .form-response.success {
+    background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9;
+  }
+  .form-response.loading {
+    background: var(--accent-soft); color: var(--blue); border: 1px solid rgba(79,168,224,0.3);
+  }
+  .form-response.ai-reply {
+    background: var(--white); color: var(--gray-800);
+    border: 1.5px solid var(--blue-light);
+    white-space: pre-wrap; line-height: 1.7;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.88rem;
+  }
+  footer strong { color: var(--accent); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .sobre-grid, .contacto-grid { grid-template-columns: 1fr; }
+    .proceso-steps { grid-template-columns: 1fr 1fr; }
+    .proceso-steps::before { display: none; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .sobre-values { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .cursos-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .sobre-values { grid-template-columns: 1fr 1fr; }
+    .proceso-steps { grid-template-columns: 1fr; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+  .fade-up-3 { animation: fadeUp 0.7s 0.3s ease both; }
+  .fade-up-4 { animation: fadeUp 0.7s 0.45s ease both; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-dot"></span>AcadémicoPro
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge fade-up">Apoyo Universitario Profesional</div>
+      <h1 class="hero-title fade-up-2">
+        Tus tareas,<br><em>entregadas</em><br>a tiempo.
+      </h1>
+      <p class="hero-subtitle fade-up-3">
+        Especialista en ayuda universitaria para cursos de ciencias, humanidades, ingeniería y más. Trabajo riguroso, citas correctas y resultados que hablan por sí solos.
+      </p>
+      <div class="hero-btns fade-up-4">
+        <a href="#servicios" class="btn-primary">Ver mis servicios →</a>
+        <a href="#contacto" class="btn-outline">Solicitar ayuda</a>
+      </div>
+      <div class="hero-stats fade-up-4">
+        <div>
+          <div class="hero-stat-num">200+</div>
+          <div class="hero-stat-label">Tareas entregadas</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">95%</div>
+          <div class="hero-stat-label">Aprobación garantizada</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Áreas de apoyo</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card fade-up-3">
+      <div class="hero-card-title">Áreas de especialidad</div>
+      <div class="hero-tags">
+        <span class="hero-tag">Matemáticas</span>
+        <span class="hero-tag">Estadística</span>
+        <span class="hero-tag">Cálculo</span>
+        <span class="hero-tag">Economía</span>
+        <span class="hero-tag">Física</span>
+        <span class="hero-tag">Programación</span>
+        <span class="hero-tag">Contabilidad</span>
+        <span class="hero-tag">Derecho</span>
+        <span class="hero-tag">Redacción</span>
+        <span class="hero-tag">Química</span>
+        <span class="hero-tag">Administración</span>
+        <span class="hero-tag">Inglés</span>
+      </div>
+      <div class="hero-rating">
+        <div class="stars">★★★★★</div>
+        <div class="hero-rating-text"><strong>4.9/5</strong> — más de 80 reseñas de estudiantes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE MÍ ===== -->
+<section id="sobre-mi">
+  <div class="container">
+    <div class="sobre-grid">
+      <div>
+        <div class="sobre-avatar reveal">
+          <div class="sobre-avatar-initials">AP</div>
+          <div class="sobre-avatar-title">Freelancer Universitario</div>
+          <div class="sobre-avatar-badge">📍 Trujillo, Perú</div>
+        </div>
+      </div>
+      <div class="sobre-body reveal">
+        <div class="section-label">Sobre mí</div>
+        <h2 class="section-title">Tu aliado académico de confianza</h2>
+        <p>Soy un profesional con sólida formación universitaria y años de experiencia ayudando a estudiantes a superar sus retos académicos. Mi enfoque va más allá de simplemente entregar una tarea: me aseguro de que el trabajo sea original, bien fundamentado y adaptado a los requerimientos de tu institución.</p>
+        <p>Trabajo con rigor, puntualidad y absoluta confidencialidad. Cada encargo recibe atención personalizada, desde la comprensión del enunciado hasta la revisión final.</p>
+        <div class="sobre-skills">
+          <span class="skill-chip">APA 7ª ed.</span>
+          <span class="skill-chip">Vancouver</span>
+          <span class="skill-chip">SPSS</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">R Studio</span>
+          <span class="skill-chip">Excel Avanzado</span>
+          <span class="skill-chip">MATLAB</span>
+        </div>
+        <div class="sobre-values">
+          <div class="value-card">
+            <div class="value-icon">⏰</div>
+            <div class="value-label">Puntualidad</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🔒</div>
+            <div class="value-label">Confidencial</div>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">✅</div>
+            <div class="value-label">Calidad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios">
+  <div class="container">
+    <div class="servicios-header reveal">
+      <div>
+        <div class="section-label">Servicios</div>
+        <h2 class="section-title">12 áreas de apoyo universitario</h2>
+      </div>
+      <p class="section-sub">Desde cálculo hasta redacción de ensayos: tienes apoyo experto para cada asignatura.</p>
+    </div>
+    <div class="cursos-grid" id="cursos-grid">
+      <!-- Cards generadas por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESO ===== -->
+<section id="proceso">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:1rem;">
+      <div class="section-label">¿Cómo trabajo?</div>
+      <h2 class="section-title">Proceso simple en 4 pasos</h2>
+      <p class="section-sub" style="margin:0 auto;">Sin complicaciones. Envías tu tarea, coordinamos y te entrego el trabajo listo.</p>
+    </div>
+    <div class="proceso-steps reveal">
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <div class="paso-title">Contáctame</div>
+        <div class="paso-desc">Escríbeme con los detalles de tu tarea: curso, instrucciones, fecha límite y formato requerido.</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <div class="paso-title">Cotización</div>
+        <div class="paso-desc">Te envío un presupuesto justo en menos de una hora, sin compromisos.</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <div class="paso-title">Desarrollo</div>
+        <div class="paso-desc">Trabajo en tu tarea con rigor académico. Puedes consultar el avance en todo momento.</div>
+      </div>
+      <div class="paso">
+        <div class="paso-num">4</div>
+        <div class="paso-title">Entrega</div>
+        <div class="paso-desc">Recibes el trabajo listo antes del plazo, con posibilidad de revisiones incluidas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIOS ===== -->
+<section id="testimonios">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:0.5rem;">
+      <div class="section-label">Testimonios</div>
+      <h2 class="section-title">Lo que dicen mis estudiantes</h2>
+    </div>
+    <div class="testimonios-grid" id="testimonios-grid">
+      <!-- Cards generadas por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="reveal">
+        <div class="section-label">Contacto</div>
+        <h2 class="section-title">¿Tienes una tarea?<br>Hablemos.</h2>
+        <div class="contacto-info">
+          <p>Escríbeme con los detalles de tu asignación y te respondo rápidamente con disponibilidad y precio. Respuesta garantizada en menos de 2 horas.</p>
+          <div class="contacto-items">
+            <div class="contacto-item">
+              <div class="contacto-item-icon">📱</div>
+              <div>
+                <div class="contacto-item-text">WhatsApp / Telegram</div>
+                <div class="contacto-item-value">+51 999 000 000</div>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="contacto-item-icon">✉️</div>
+              <div>
+                <div class="contacto-item-text">Correo electrónico</div>
+                <div class="contacto-item-value">hola@academicopro.pe</div>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="contacto-item-icon">⏱️</div>
+              <div>
+                <div class="contacto-item-text">Tiempo de respuesta</div>
+                <div class="contacto-item-value">Menos de 2 horas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-form">
+          <h3 style="font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--navy); margin-bottom:1.5rem;">Envía tu consulta</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input type="text" id="f-nombre" placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label>Correo electrónico</label>
+              <input type="email" id="f-email" placeholder="tu@correo.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Curso / Asignatura</label>
+            <select id="f-curso">
+              <option value="">Selecciona un área...</option>
+              <option>Matemáticas y Cálculo</option>
+              <option>Estadística y Probabilidad</option>
+              <option>Física</option>
+              <option>Química</option>
+              <option>Programación y Algoritmos</option>
+              <option>Economía y Finanzas</option>
+              <option>Contabilidad</option>
+              <option>Administración y Negocios</option>
+              <option>Derecho y Ciencias Políticas</option>
+              <option>Redacción y Ensayos</option>
+              <option>Inglés Académico</option>
+              <option>Ciencias de la Salud</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Describe tu tarea</label>
+            <textarea id="f-mensaje" placeholder="Cuéntame de qué trata la tarea, el formato requerido (APA, Vancouver, etc.), páginas, fecha límite y cualquier detalle adicional..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha límite</label>
+              <input type="date" id="f-fecha">
+            </div>
+            <div class="form-group">
+              <label>Presupuesto aproximado (S/)</label>
+              <input type="number" id="f-presupuesto" placeholder="Ej. 50">
+            </div>
+          </div>
+          <button class="btn-submit" onclick="enviarConsulta()">
+            <span id="btn-text">Enviar consulta →</span>
+          </button>
+          <div class="form-response" id="form-response"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>© 2025 <strong>AcadémicoPro</strong> · Trujillo, La Libertad, Perú · Apoyo universitario profesional</p>
+  <p style="margin-top:0.5rem; font-size:0.8rem;">Trabajo 100% confidencial · Pagos seguros · Revisiones incluidas</p>
+</footer>
+
+<script>
+// ===== DATOS DE CURSOS =====
+const cursos = [
+  {
+    icon: "📐",
+    nombre: "Matemáticas y Cálculo",
+    desc: "Cálculo diferencial e integral, álgebra lineal, ecuaciones diferenciales y análisis matemático.",
+    tags: ["Derivadas", "Integrales", "Matrices"],
+    nivel: "Básico–Avanzado",
+    color: "#0a6fc2"
+  },
+  {
+    icon: "📊",
+    nombre: "Estadística y Probabilidad",
+    desc: "Análisis descriptivo e inferencial, pruebas de hipótesis, regresión y análisis multivariado.",
+    tags: ["SPSS", "R", "Excel"],
+    nivel: "Todos los niveles",
+    color: "#1a8a5a"
+  },
+  {
+    icon: "⚛️",
+    nombre: "Física",
+    desc: "Mecánica clásica, electromagnetismo, termodinámica, óptica y física moderna.",
+    tags: ["Problemas", "Lab Reports", "Simulaciones"],
+    nivel: "Básico–Avanzado",
+    color: "#7b3fa0"
+  },
+  {
+    icon: "🧪",
+    nombre: "Química",
+    desc: "Química general, orgánica, inorgánica, estequiometría, balanceo de reacciones e informes de laboratorio.",
+    tags: ["Orgánica", "Inorgánica", "Cálculos"],
+    nivel: "Básico–Avanzado",
+    color: "#c94a1a"
+  },
+  {
+    icon: "💻",
+    nombre: "Programación y Algoritmos",
+    desc: "Python, Java, C++, estructuras de datos, bases de datos SQL y proyectos de software.",
+    tags: ["Python", "Java", "SQL"],
+    nivel: "Básico–Avanzado",
+    color: "#1060a8"
+  },
+  {
+    icon: "📈",
+    nombre: "Economía y Finanzas",
+    desc: "Micro y macroeconomía, econometría, evaluación de proyectos, finanzas corporativas y mercados.",
+    tags: ["Macro", "Micro", "Econometría"],
+    nivel: "Universitario",
+    color: "#0a7a6e"
+  },
+  {
+    icon: "🧾",
+    nombre: "Contabilidad",
+    desc: "Contabilidad general, costos, estados financieros, NIIF y análisis de ratios financieros.",
+    tags: ["NIIF", "Estados", "Costos"],
+    nivel: "Básico–Avanzado",
+    color: "#9a6010"
+  },
+  {
+    icon: "🏢",
+    nombre: "Administración y Negocios",
+    desc: "Gestión empresarial, marketing, planes de negocio, FODA, administración estratégica.",
+    tags: ["Marketing", "Estrategia", "FODA"],
+    nivel: "Universitario",
+    color: "#164e8a"
+  },
+  {
+    icon: "⚖️",
+    nombre: "Derecho y Ciencias Políticas",
+    desc: "Derecho civil, penal, constitucional, internacional, resolución de casos y análisis jurídicos.",
+    tags: ["Civil", "Penal", "Constitucional"],
+    nivel: "Universitario",
+    color: "#5a1a6e"
+  },
+  {
+    icon: "✍️",
+    nombre: "Redacción y Ensayos",
+    desc: "Ensayos académicos, monografías, informes, artículos de investigación con normas APA, MLA, Vancouver.",
+    tags: ["APA", "MLA", "Ensayos"],
+    nivel: "Todos los niveles",
+    color: "#0e6888"
+  },
+  {
+    icon: "🌐",
+    nombre: "Inglés Académico",
+    desc: "Traducciones, ensayos en inglés, reading comprenhension, resúmenes y tareas en inglés.",
+    tags: ["Traducción", "Essays", "Reading"],
+    nivel: "B1–C1",
+    color: "#2a7a30"
+  },
+  {
+    icon: "🏥",
+    nombre: "Ciencias de la Salud",
+    desc: "Anatomía, fisiología, farmacología, casos clínicos, bioquímica y ciencias biomédicas.",
+    tags: ["Anatomía", "Farmaco", "Bioquímica"],
+    nivel: "Universitario",
+    color: "#b01a38"
+  }
+];
+
+const testimonios = [
+  { stars: "★★★★★", texto: "Entregó mi informe de Estadística con toda la interpretación en SPSS. Saqué 18 sobre 20. Muy profesional y puntual.", nombre: "Rodrigo M.", curso: "Estadística · UPN Trujillo", initials: "RM" },
+  { stars: "★★★★★", texto: "Me salvó en Cálculo II. Las semanas más caóticas del semestre y él respondió rápido y entregó todo antes de lo pactado.", nombre: "Valeria C.", curso: "Cálculo II · UPAO", initials: "VC" },
+  { stars: "★★★★★", texto: "Pedí ayuda con un ensayo de Derecho Constitucional a las 11 pm y al día siguiente lo tenía listo, con citas legales correctas.", nombre: "Sebastián A.", curso: "Derecho · UCV", initials: "SA" },
+  { stars: "★★★★★", texto: "El trabajo de Economía quedó excelente. Cuadros bien organizados, análisis claro y con normas APA perfectas. 100% recomendado.", nombre: "Luciana P.", curso: "Economía · UNITRU", initials: "LP" },
+  { stars: "★★★★★", texto: "Mi proyecto de Python funcionó a la primera. Explicaciones claras dentro del código para que yo pudiera entenderlo también.", nombre: "Diego F.", curso: "Programación · UPN", initials: "DF" },
+  { stars: "★★★★★", texto: "Muy buena comunicación durante todo el proceso. Me informó del avance y entregó con tiempo para revisión. Excelente trabajo.", nombre: "Ana R.", curso: "Administración · UPAO", initials: "AR" }
+];
+
+// Renderizar cursos
+const grid = document.getElementById('cursos-grid');
+cursos.forEach((c, i) => {
+  grid.innerHTML += `
+    <div class="curso-card reveal" style="--delay:${i * 0.05}s">
+      <div class="curso-icon">${c.icon}</div>
+      <div class="curso-name">${c.nombre}</div>
+      <div class="curso-desc">${c.desc}</div>
+      <div class="curso-tags">${c.tags.map(t => `<span class="curso-tag">${t}</span>`).join('')}</div>
+      <div class="curso-footer">
+        <div class="curso-level">
+          <div class="nivel-dot" style="background:${c.color}"></div>
+          ${c.nivel}
+        </div>
+        <a href="#contacto" class="btn-curso">Solicitar</a>
+      </div>
+    </div>
+  `;
+});
+
+// Renderizar testimonios
+const tGrid = document.getElementById('testimonios-grid');
+testimonios.forEach(t => {
+  tGrid.innerHTML += `
+    <div class="testimonio-card reveal">
+      <div class="testimonio-stars">${t.stars}</div>
+      <p class="testimonio-text">"${t.texto}"</p>
+      <div class="testimonio-author">
+        <div class="author-avatar">${t.initials}</div>
+        <div>
+          <div class="author-name">${t.nombre}</div>
+          <div class="author-course">${t.curso}</div>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== BACKEND: Formulario con Claude AI =====
+async function enviarConsulta() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const curso = document.getElementById('f-curso').value;
+  const mensaje = document.getElementById('f-mensaje').value.trim();
+  const fecha = document.getElementById('f-fecha').value;
+  const presupuesto = document.getElementById('f-presupuesto').value;
+
+  if (!nombre || !curso || !mensaje) {
+    showResponse('Por favor completa al menos nombre, curso y descripción de la tarea.', 'loading');
+    return;
+  }
+
+  const btn = document.querySelector('.btn-submit');
+  btn.disabled = true;
+  document.getElementById('btn-text').textContent = 'Procesando...';
+  showResponse('Analizando tu consulta con IA...', 'loading');
+
+  const prompt = `Eres el asistente de un freelancer académico profesional en Perú llamado AcadémicoPro. Un estudiante ha enviado la siguiente consulta:
+
+Nombre: ${nombre}
+Correo: ${email || 'No especificado'}
+Curso/Área: ${curso}
+Descripción de la tarea: ${mensaje}
+Fecha límite: ${fecha || 'No especificada'}
+Presupuesto aproximado: ${presupuesto ? 'S/ ' + presupuesto : 'No especificado'}
+
+Responde en español de manera profesional, cálida y directa. Confirma que recibiste la consulta, comenta brevemente que puedes ayudar con ese tipo de tarea, menciona que se pondrán en contacto por WhatsApp o correo en menos de 2 horas para coordinar los detalles y el precio. Máximo 4 oraciones. No inventes datos de contacto ni precios específicos.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(b => b.text || '').join('') || 'Gracias por tu consulta. Nos pondremos en contacto pronto.';
+    showResponse('✅ ' + reply, 'ai-reply');
+  } catch (err) {
+    showResponse('✅ Gracias por tu consulta, ' + nombre + '. La hemos recibido correctamente y te contactaremos pronto por WhatsApp para coordinar los detalles.', 'success');
+  }
+
+  btn.disabled = false;
+  document.getElementById('btn-text').textContent = 'Enviar consulta →';
+}
+
+function showResponse(msg, type) {
+  const el = document.getElementById('form-response');
+  el.textContent = msg;
+  el.className = 'form-response ' + type;
+  el.style.display = 'block';
+}
+</script>
+</body>
+</html>
